@@ -45,8 +45,11 @@
 FDCAN_HandleTypeDef hfdcan1;
 FDCAN_HandleTypeDef hfdcan2;
 
-/* USER CODE BEGIN PV */
+TIM_HandleTypeDef htim2;
+TIM_HandleTypeDef htim3;
 
+/* USER CODE BEGIN PV */
+uint8_t currentAngle = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -57,12 +60,22 @@ static void MX_GPIO_Init(void);
 static void MX_FDCAN1_Init(void);
 static void MX_ICACHE_Init(void);
 static void MX_FDCAN2_Init(void);
+static void MX_TIM2_Init(void);
+static void MX_TIM3_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+void Servo_SetAngle(TIM_HandleTypeDef *htim, uint32_t channel, uint8_t angle) {
+    if (angle > 180) {
+        angle = 180;
+    }
+    // Maps 0-180 degrees to 1000-2000 us pulse width
+    uint32_t pulse = 1000 + ((uint32_t)angle * 1000) / 180;
+    __HAL_TIM_SET_COMPARE(htim, channel, pulse);
 
 /* USER CODE END 0 */
 
@@ -86,7 +99,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
+  init num;
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -104,7 +117,14 @@ int main(void)
   MX_FDCAN1_Init();
   MX_ICACHE_Init();
   MX_FDCAN2_Init();
+  MX_TIM2_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
+  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
 
   /* USER CODE END 2 */
 
@@ -113,133 +133,117 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	  if (1 == 1) //(HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_2) == 1)if in joint mode
-	  {
-		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6) == 0)//if button 1 pressed
-		  {
-			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-			  //move moto
-		  }
-		  else
-		  {
-			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-			  // no move motor
-		  }
-		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_8) == 0)//if button 2 pressed
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		  			  //move moto
-		  		  }
-		  		  else
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		  			  // no move motor
-		  		  }
-		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_9) == 0)//if button 3 pressed
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		  			  //move moto
-		  		  }
-		  		  else
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		  			  // no move motor
-		  		  }
-		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_8) == 0)//if button 4 pressed
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		  			  //move moto
-		  		  }
-		  		  else
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		  			  // no move motor
-		  		  }
-		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_9) == 0)//if button 5 pressed
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		  			  //move moto
-		  		  }
-		  		  else
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		  			  // no move motor
-		  		  }
-		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_10) == 0)//if button 1 pressed
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		  			  //move moto
-		  		  }
-		  		  else
-		  		  {
-		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		  			  // no move motor
-		  		  }
-	  }
-	  else// in servo mode
-	  {
-		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6) == 0)//if button 1 pressed
-		 		  {
-		 			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		 			  //move moto
-		 		  }
-		 		  else
-		 		  {
-		 			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		 			  // no move motor
-		 		  }
-		 		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_8) == 0)//if button 2 pressed
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		 		  			  //move moto
-		 		  		  }
-		 		  		  else
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		 		  			  // no move motor
-		 		  		  }
-		 		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_9) == 0)//if button 3 pressed
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		 		  			  //move moto
-		 		  		  }
-		 		  		  else
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		 		  			  // no move motor
-		 		  		  }
-		 		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_8) == 0)//if button 4 pressed
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		 		  			  //move moto
-		 		  		  }
-		 		  		  else
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		 		  			  // no move motor
-		 		  		  }
-		 		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_9) == 0)//if button 5 pressed
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		 		  			  //move moto
-		 		  		  }
-		 		  		  else
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		 		  			  // no move motor
-		 		  		  }
-		 		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_10) == 0)//if button 1 pressed
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
-		 		  			  //move moto
-		 		  		  }
-		 		  		  else
-		 		  		  {
-		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
-		 		  			  // no move motor
-		 		  		  }
-	  }
+
     /* USER CODE BEGIN 3 */
+	  if (HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_10) == 1)
+	  {
+	  num = 5;
+	  }
+	  else
+	  {
+	  num = -5;
+	  }
+	  if (HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_2) == 1) //if in joint mode
+	  	  {
+	  		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6) == 0)//if button 1 pressed
+	  		  {
+	  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
+	  			  //move moto
+	  		  }
+	  		  else
+	  		  {
+	  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
+	  			  // no move motor
+	  		  }
+	  		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_8) == 0)//if button 2 pressed
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
+	  		  			  //move moto
+	  		  		  }
+	  		  		  else
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
+	  		  			  // no move motor
+	  		  		  }
+	  		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_9) == 0)//if button 3 pressed
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
+	  		  			  //move moto
+	  		  		  }
+	  		  		  else
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
+	  		  			  // no move motor
+	  		  		  }
+	  		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_8) == 0)//if button 4 pressed
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
+	  		  			  //move moto
+	  		  		  }
+	  		  		  else
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
+	  		  			  // no move motor
+	  		  		  }
+	  		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_9) == 0)//if button 5 pressed
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
+	  		  			  //move moto
+	  		  		  }
+	  		  		  else
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
+	  		  			  // no move motor
+	  		  		  }
+	  		  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_10) == 0)//if button 1 pressed
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,1);
+	  		  			  //move moto
+	  		  		  }
+	  		  		  else
+	  		  		  {
+	  		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,0);
+	  		  			  // no move motor
+	  		  		  }
+	  	  }
+	  	  else// in servo mode
+	  	  {
+	  		  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6) == 0)//if button 1 pressed
+	  		  	  	  	  	  {
+	  		 			  	  	  Servo_setAngle(&htim4, TIM_CHANNEL_4,(currentAngle + num));
+	  		 		  	  	  }
+
+			  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_8) == 0)//if button 2 pressed
+	  		 		  		  {
+				  	  	  	  	  Servo_setAngle(&htim2, TIM_CHANNEL_1,(currentAngle + num));
+	  		 		  		  }
+
+			  if (HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_9) == 0)//if button 3 pressed
+	  		 		  		  {
+				  	  	  	  	  Servo_setAngle(&htim3, TIM_CHANNEL_1,(currentAngle + num));
+	  		 		  		  }
+
+			  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_8) == 0)//if button 4 pressed
+	  		 		  		  {
+				  	  	  	  	  Servo_setAngle(&htim3, TIM_CHANNEL_3,(currentAngle + num));
+	  		 		  		  }
+
+			  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_9) == 0)//if button 5 pressed
+	  		 		  		  {
+				  	  	  	  	  Servo_setAngle(&htim3, TIM_CHANNEL_4,(currentAngle + num));
+	  		 		  		  }
+
+			  if (HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_10) == 0)//if button 1 pressed
+	  		 		  		  {
+	  		 		  			  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_11,1);
+	  		 		  		  }
+			  else
+							  {
+				  	  	  	  	  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_11,0);
+							  }
+	  		 		  	}
+	  	  }
+
   }
   /* USER CODE END 3 */
 }
@@ -442,6 +446,136 @@ static void MX_ICACHE_Init(void)
 }
 
 /**
+  * @brief TIM2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM2_Init(void)
+{
+
+  /* USER CODE BEGIN TIM2_Init 0 */
+
+  /* USER CODE END TIM2_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+
+  /* USER CODE BEGIN TIM2_Init 1 */
+
+  /* USER CODE END TIM2_Init 1 */
+  htim2.Instance = TIM2;
+  htim2.Init.Prescaler = 15;
+  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim2.Init.Period = 19999;
+  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_Init(&htim2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  if (HAL_TIM_PWM_ConfigChannel(&htim2, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM2_Init 2 */
+
+  /* USER CODE END TIM2_Init 2 */
+  HAL_TIM_MspPostInit(&htim2);
+
+}
+
+/**
+  * @brief TIM3 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM3_Init(void)
+{
+
+  /* USER CODE BEGIN TIM3_Init 0 */
+
+  /* USER CODE END TIM3_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+
+  /* USER CODE BEGIN TIM3_Init 1 */
+
+  /* USER CODE END TIM3_Init 1 */
+  htim3.Instance = TIM3;
+  htim3.Init.Prescaler = 15;
+  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim3.Init.Period = 19999;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim3, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_Init(&htim3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  if (HAL_TIM_PWM_ConfigChannel(&htim3, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&htim3, &sConfigOC, TIM_CHANNEL_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&htim3, &sConfigOC, TIM_CHANNEL_3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&htim3, &sConfigOC, TIM_CHANNEL_4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM3_Init 2 */
+
+  /* USER CODE END TIM3_Init 2 */
+  HAL_TIM_MspPostInit(&htim3);
+
+}
+
+/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -468,18 +602,6 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PA0 PA6 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_6;
-  GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : PB0 PB1 */
-  GPIO_InitStruct.Pin = GPIO_PIN_0|GPIO_PIN_1;
-  GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
   /*Configure GPIO pins : PB2 PB10 */
   GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_10;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
@@ -489,12 +611,6 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pins : PC6 PC8 PC9 */
   GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_8|GPIO_PIN_9;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : PC7 */
-  GPIO_InitStruct.Pin = GPIO_PIN_7;
-  GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 

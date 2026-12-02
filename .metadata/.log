@@ -394,3 +394,56 @@ COM3
 
 !ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-11-17 21:32:31.825
 !MESSAGE port: COM3
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-11-17 22:06:14.054
+!MESSAGE Executed PowerShell command powershell.exe -Command "Get-CimInstance -ClassName Win32_SerialPort | Select-Object -ExpandProperty DeviceID":
+
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-11-17 22:06:14.056
+!MESSAGE port: 
+!SESSION 2026-12-01 19:07:15.800 -----------------------------------------------
+eclipse.buildId=Version 2.2.0
+java.version=21.0.10
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-12-01 19:07:38.474
+!MESSAGE Log4j2 initialized with config file C:\GitHub\MRDT\ArmBoard_Software\.metadata\.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-12-01 19:07:47.131
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-01 19:07:50.861
+!MESSAGE Executed PowerShell command powershell.exe -Command "Get-CimInstance -ClassName Win32_SerialPort | Select-Object -ExpandProperty DeviceID":
+
+
+!ENTRY com.st.stm32cube.ide.mpu.remote.serial 1 1 2026-12-01 19:07:50.863
+!MESSAGE port: 
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:24:10.040
+!MESSAGE Indexed 'prototyping' (20 sources, 119 headers) in 6.7 sec: 14,966 declarations; 72,504 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.28%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:25:45.197
+!MESSAGE Indexed 'prototyping' (20 sources, 119 headers) in 9.12 sec: 14,966 declarations; 72,504 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.28%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:44:59.332
+!MESSAGE Indexed 'prototyping' (20 sources, 119 headers) in 5.54 sec: 14,966 declarations; 72,504 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.28%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:47:48.501
+!MESSAGE Indexed 'prototyping' (20 sources, 119 headers) in 4.83 sec: 14,966 declarations; 72,504 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.28%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:56:58.827
+!MESSAGE Indexed 'prototyping' (22 sources, 122 headers) in 5.06 sec: 17,090 declarations; 100,181 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.21%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:58:50.908
+!MESSAGE Indexed 'prototyping' (22 sources, 122 headers) in 2.41 sec: 17,090 declarations; 100,181 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.21%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 19:59:12.859
+!MESSAGE Indexed 'prototyping' (22 sources, 122 headers) in 2.1 sec: 17,090 declarations; 100,181 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.21%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 20:08:04.144
+!MESSAGE Indexed 'prototyping' (22 sources, 122 headers) in 4.49 sec: 17,090 declarations; 100,181 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.21%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-12-01 20:12:57.918
+!MESSAGE Indexed 'prototyping' (22 sources, 122 headers) in 2.57 sec: 17,090 declarations; 100,514 references; 1 unresolved inclusions; 120 syntax errors; 247 unresolved names (0.21%)
