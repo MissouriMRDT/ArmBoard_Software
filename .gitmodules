@@ -1,6 +1,7 @@
-[submodule "RoveNode_Project/Libs/RoveCommCAN"]
-	path = RoveNode_Project/Libs/RoveCommCAN
+[submodule "RoveNode_Project/Libs/RoveComm"]
+	path = RoveNode_Project/Libs/RoveComm
 	url = https://github.com/MissouriMRDT/RoveComm_CAN.git
-[submodule "RoveNode_Project/Libs/RoveLib"]
-	path = RoveNode_Project/Libs/RoveLib
+
+[submodule "RoveNode_Project/Libs/RoveLib_STM32"]
+	path = RoveNode_Project/Libs/RoveLib_STM32
 	url = https://github.com/MissouriMRDT/RoveLib_STM32.git
